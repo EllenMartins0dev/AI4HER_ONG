@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Voluntariado — AI4Her</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="imgs/IA4Her-removebg-preview.png">
+</head>
+<body>
+  <header class="site-header container">
+    <div class="brand">      
+      <div class="logo">
+         <a href="index.html">
+            <img src="imgs/IA4Her-removebg-preview.png" alt="Logo">
+          </a>
+      </div>
+      <div>
+        <div class="site-title">Voluntariado</div>
+        <div style="font-size:.9rem;color:var(--muted)">Junte-se a nós</div>
+      </div>
+    </div>
+    <nav class="nav">
+    <nav class="nav" role="navigation" aria-label="menu principal">
+      <a href="sobre.html">Sobre</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="doacoes.html">Doações</a>
+      <a href="transparencia.html">Transparência</a>
+      <a href="contato.html">Contato</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+    </nav>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <h1>Cadastro de Voluntários</h1>
+      <p>Preencha o formulário abaixo. Todos os campos com <strong>*</strong> são obrigatórios.</p>
+
+    <form id="form_vol" action="#" method="post">
+  <label for="vol_name">Nome completo *</label>
+  <input id="vol_name" name="nome" required class="input" placeholder="Seu nome completo">
+
+  <label for="vol_email">E-mail *</label>
+  <input id="vol_email" name="email" type="email" required class="input" placeholder="seu@exemplo.com">
+
+  <label for="vol_cpf">CPF *</label>
+  <input id="vol_cpf" name="cpf" required class="input" 
+         placeholder="000.000.000-00" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}">
+
+  <label for="vol_phone">Telefone</label>
+  <input id="vol_phone" name="telefone" class="input" placeholder="(00) 90000-0000">
+
+  <label for="vol_cep">CEP</label>
+  <input id="vol_cep" name="cep" class="input" placeholder="00000-000">
+
+  <label for="vol_skills">Habilidades (separe por vírgula)</label>
+  <input id="vol_skills" name="habilidades" class="input" placeholder="ex.: educação, logística">
+
+  <label for="vol_days">Disponibilidade *</label>
+  <select id="vol_days" name="disponibilidade" class="input" required>
+    <option value="">Selecione</option>
+    <option value="fimSemana">Finais de semana</option>
+    <option value="semanal">Semanal (dias úteis)</option>
+    <option value="eventual">Eventual</option>
+  </select>
+
+  <label for="vol_motivation">Motivação *</label>
+  <textarea id="vol_motivation" name="motivacao" placeholder="Por que deseja voluntariar?" 
+            class="input" required></textarea>
+
+  <button type="submit" class="btn">Enviar inscrição</button>
+</form>
+
+<!-- Caixa para mensagem -->
+<div id="msg_sucesso" style="display:none; margin-top:1rem; color:green; font-weight:600;"></div>
+  
+      </form>
+    </article>
+  </main>
+
+  <footer class="site-footer container">© 2025 AI4Her — Todos os direitos reservados</footer>
+  <script src="main.js"></script>
+</body>
+</html>

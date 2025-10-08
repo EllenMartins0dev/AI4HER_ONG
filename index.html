@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Início — AI4Her</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="imgs/IA4Her-removebg-preview.png">
+</head>
+<body>
+  <header class="site-header container" role="banner">
+    <div class="brand">
+      <div class="logo">
+        <a href="index.html">
+          <img src="imgs/IA4Her-removebg-preview.png" alt="Logo">
+        </a>
+      </div>
+      <div class="site-title">AI4Her</div>
+    </div>
+    <nav class="nav" role="navigation" aria-label="menu principal">
+      <a href="sobre.html">Sobre</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="voluntariado.html">Voluntariado</a>
+      <a href="doacoes.html">Doações</a>
+      <a href="transparencia.html">Transparência</a>
+      <a href="contato.html">Contato</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <main class="container" role="main">
+    <section class="hero">
+      <div>
+        <h1>Transformando comunidades com tecnologia e voluntariado</h1>
+        <p>Bem-vindo(a)! Conheça nossos projetos, inscreva-se como voluntário(a) ou doe para apoiar ações locais.</p>
+        <p><a class="btn" href="projetos.html">Ver Projetos</a> <a class="btn" href="voluntariado.html">Tornar-se voluntário(a)</a></p>
+      </div>
+      <aside class="card">
+        <h3>Notícias rápidas</h3>
+        <p class="muted">Última ação: mutirão de inclusão digital — 25 voluntários capacitados.</p>
+        <hr>
+        <h4>Assine nossa newsletter</h4>
+        <form id="newsletter_form" action="#" method="post" aria-label="Assinar newsletter">
+          <label for="nl_email">E-mail</label>
+          <input id="nl_email" type="email" name="email" required placeholder="seu@exemplo.com" class="input">
+          <label for="nl_pref">Preferências</label>
+          <select id="nl_pref" name="pref" class="input">
+            <option value="geral">Geral</option>
+            <option value="projetos">Projetos</option>
+            <option value="voluntarios">Voluntariado</option>
+          </select>
+          <button type="submit" class="btn">Assinar</button>
+        </form>
+      </aside>
+    </section>
+
+    <section class="grid-3">
+      <article class="card" aria-labelledby="media-title">
+        <h3 id="media-title">Vídeo institucional</h3>
+        <div class="media">
+          <video controls width="100%" poster="assets/Pitch_projeto.mp4" preload="metadata">
+            <source src="assets/Pitch_projeto.mp4" type="video/mp4">
+            Seu navegador não suporta vídeo.
+          </video>
+          <p class="muted">Conheça nossa solução.</p>
+        </div>
+      </article>
+
+      <article class="card" aria-labelledby="gallery-title">
+        <h3 id="gallery-title">Sobre nós</h3>
+
+        <div class="carousel">
+          <button class="prev" aria-label="Imagem anterior">❮</button>
+
+          <div class="gallery" aria-live="polite">
+            <picture><img src="imgs/Abertura.png" alt="Ação 1" loading="lazy"></picture>
+            <picture><img src="imgs/Problema.png" alt="Ação 2" loading="lazy"></picture>
+            <picture><img src="imgs/Solução.png" alt="Ação 3" loading="lazy"></picture>
+            <picture><img src="imgs/Público-alvo.png" alt="Ação 4" loading="lazy"></picture>
+            <picture><img src="imgs/SustentabilidadeProjeto.png" alt="Ação 5" loading="lazy"></picture>
+            <picture><img src="imgs/Benefícios_Diferencial.png" alt="Ação 6" loading="lazy"></picture>
+            <picture><img src="imgs/ImpactoSocialEsperado.png" alt="Ação 7" loading="lazy"></picture>
+            <picture><img src="imgs/InclusãoAcessibilidade.png" alt="Ação 8" loading="lazy"></picture>
+            <picture><img src="imgs/ParceriaApoiadores.png" alt="Ação 9" loading="lazy"></picture>
+            <picture><img src="imgs/ComoAjudar.png" alt="Ação 10" loading="lazy"></picture>
+            <picture><img src="imgs/UtilidadePublica.png" alt="Ação 11" loading="lazy"></picture>
+            <picture><img src="imgs/InclusaoDigitalDefinicao.png" alt="Ação 12" loading="lazy"></picture>
+            <picture><img src="imgs/InclusaoDigitalImpacto.png" alt="Ação 13" loading="lazy"></picture>
+            <picture><img src="imgs/InclusaoDigitalImportancia.png" alt="Ação 14" loading="lazy"></picture>
+            <picture><img src="imgs/CuriosidadeSTEM.png" alt="Ação 15" loading="lazy"></picture>
+            <picture><img src="imgs/DicasMeninas.png" alt="Ação 16" loading="lazy"></picture>
+            <picture><img src="imgs/MulheresSTEMEmpoderamento.png" alt="Ação 17" loading="lazy"></picture>
+            <picture><img src="imgs/FuturoTecnologia.png" alt="Ação 18" loading="lazy"></picture>
+            <picture><img src="imgs/FuturoTecnologia.png" alt="Ação 19" loading="lazy"></picture>
+            <picture><img src="imgs/Encerramento_Contato.png" alt="Ação 20" loading="lazy"></picture>
+          </div>
+
+          <button class="next" aria-label="Próxima imagem">❯</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Depoimentos em áudio</h3>
+        <p class="muted">Ouça um depoimento de um voluntário(a)!</p>
+        <audio controls>
+          <source src="assets/depoimento_voluntaria.mp3" type="audio/mpeg">
+          Seu navegador não suporta áudio.
+        </audio>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="site-footer container">
+    <small>© 2025 AI4Her — Todos os direitos reservados</small>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

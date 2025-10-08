@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Doações — AI4Her</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="imgs/IA4Her-removebg-preview.png">
+  <style>
+    .msg {
+      margin-top:10px;
+      padding:10px;
+      border-radius:6px;
+      font-size:0.9rem;
+      display:none;
+    }
+    .msg.sucesso {
+      background:#d4edda;
+      color:#155724;
+      border:1px solid #c3e6cb;
+    }
+    .msg.erro {
+      background:#f8d7da;
+      color:#721c24;
+      border:1px solid #f5c6cb;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header container">
+    <div class="brand">
+      <div class="logo">
+         <a href="index.html">
+            <img src="imgs/IA4Her-removebg-preview.png" alt="Logo">
+          </a>
+      </div>
+      <div>
+        <div class="site-title">Doações</div>
+        <div style="font-size:.9rem;color:var(--muted)">Apoie nossas ações</div>
+      </div>
+    </div>
+    <nav class="nav" role="navigation" aria-label="menu principal">
+      <a href="sobre.html">Sobre</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="voluntariado.html">Voluntariado</a>
+      <a href="transparencia.html">Transparência</a>
+      <a href="contato.html">Contato</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <article class="card">
+      <h1>Como doar</h1>
+      <p>Você pode doar financeiramente, por transferência, PIX, ou doar materiais. Toda ajuda é bem-vinda.</p>
+
+      <section>
+        <h2>Formulário de doação</h2>
+        <form id="donForm" novalidate>
+          <label for="don_name">Nome *</label>
+          <input id="don_name" type="text" required class="input">
+
+          <label for="don_email">E-mail *</label>
+          <input id="don_email" type="email" required class="input">
+
+          <label for="don_tipo">Tipo de doação</label>
+          <select id="don_tipo" class="input">
+            <option value="financeiro">Financeiro</option>
+            <option value="material">Material</option>
+            <option value="voluntario">Tempo/Voluntariado</option>
+          </select>
+
+          <label for="don_valor">Valor estimado (R$)</label>
+          <input id="don_valor" type="number" min="1" step="0.01" class="input">
+
+          <button type="submit" class="btn">Confirmar</button>
+        </form>
+        <!-- Mensagem -->
+        <div id="mensagem" class="msg"></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer container">© 2025 AI4Her — Todos os direitos reservados</footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
