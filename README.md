@@ -11,8 +11,6 @@ AI4Her é uma iniciativa inovadora que utiliza Inteligência Artificial para est
 - [Tecnologias](#tecnologias)  
 - [Estrutura do Projeto](#estrutura-do-projeto)  
 - [Como Rodar](#como-rodar)  
-- [Contribuição](#contribuição)  
-- [Licença](#licença)  
 
 ---
 
