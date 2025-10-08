@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Blog — AI4Her</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" href="imgs/IA4Her-removebg-preview.png">
@@ -18,6 +20,14 @@
         <div style="font-size:.9rem;color:var(--muted)">Notícias e artigos</div>
       </div>
     </div>
+
+    <!-- Botão do menu hambúrguer -->
+    <div class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
     <nav class="nav" role="navigation" aria-label="menu principal">
       <a href="sobre.html">Sobre</a>
       <a href="projetos.html">Projetos</a>
@@ -65,7 +75,20 @@
     </article>
   </main>
 
-  <footer class="site-footer container">© 2025 AI4Her — Todos os direitos reservados</footer>
-  <script src="main.js"></script>
+  <footer class="site-footer container">
+    © 2025 AI4Her — Todos os direitos reservados
+  </footer>
+
+  <script>
+    // Script para abrir/fechar menu hambúrguer
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+      const expanded = toggle.getAttribute('aria-expanded') === 'true' || false;
+      toggle.setAttribute('aria-expanded', !expanded);
+    });
+  </script>
 </body>
 </html>

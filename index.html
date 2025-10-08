@@ -11,15 +11,20 @@
   <header class="site-header container" role="banner">
     <div class="brand">
       <div class="logo">
-        <a href="index.html">
-          <picture>
-            <source srcset="imgs/IA4Her-removebg-preview.webp" type="image/webp">
-            <img src="imgs/IA4Her-removebg-preview.png" alt="Logo" loading="lazy">
-          </picture>
+         <a href="index.html">
+          <img src="imgs/IA4Her-removebg-preview.png" alt="Logo">
         </a>
       </div>
       <div class="site-title">AI4Her</div>
     </div>
+
+    <!-- BOTÃO HAMBURGUER -->
+    <div class="menu-toggle" onclick="document.querySelector('.nav').classList.toggle('active')" aria-label="Abrir menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
     <nav class="nav" role="navigation" aria-label="menu principal">
       <a href="sobre.html">Sobre</a>
       <a href="projetos.html">Projetos</a>
