@@ -83,8 +83,10 @@ AI4Her/
 
 ## Como Rodar
 
-1. Clone o repositório:  
+1. Clone o repositório:
+```
 git clone https://github.com/seu-usuario/AI4Her.git
+```
 
 2. Abra na IDE de sua preferência e aproveite!
 
