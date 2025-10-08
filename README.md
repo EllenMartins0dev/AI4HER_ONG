@@ -56,6 +56,8 @@ O projeto utiliza:
 ---
 
 ## Estrutura do Projeto
+
+```
 AI4Her/
 │
 ├── index.html
@@ -75,6 +77,7 @@ AI4Her/
 │
 └── README.md
 
+```
 
 ---
 
