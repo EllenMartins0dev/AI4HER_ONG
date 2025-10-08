@@ -56,4 +56,32 @@ O projeto utiliza:
 ---
 
 ## Estrutura do Projeto
+AI4Her/
+│
+├── index.html
+├── sobre.html
+├── projetos.html
+├── voluntariado.html
+├── doacoes.html
+├── transparencia.html
+├── contato.html
+├── blog.html
+│
+├── styles.css
+├── main.js
+│
+├── imgs/
+│ └── IA4Her-removebg-preview.png
+│
+└── README.md
+
+
+---
+
+## Como Rodar
+
+1. Clone o repositório:  
+git clone https://github.com/seu-usuario/AI4Her.git
+
+2. Abra na IDE de sua preferência e aproveite!
 
