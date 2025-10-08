@@ -8,10 +8,10 @@
   <link rel="icon" type="image/png" href="imgs/IA4Her-removebg-preview.png">
 </head>
 <body>
-  <header class="site-header container" role="banner">
+  <header class="site-header container">
     <div class="brand">
       <div class="logo">
-         <a href="index.html">
+        <a href="index.html">
           <img src="imgs/IA4Her-removebg-preview.png" alt="Logo">
         </a>
       </div>
@@ -25,7 +25,7 @@
       <span></span>
     </div>
 
-    <nav class="nav" role="navigation" aria-label="menu principal">
+    <nav class="nav" aria-label="menu principal">
       <a href="sobre.html">Sobre</a>
       <a href="projetos.html">Projetos</a>
       <a href="voluntariado.html">Voluntariado</a>
@@ -36,7 +36,7 @@
     </nav>
   </header>
 
-  <main class="container" role="main">
+  <main class="container">
     <section class="hero">
       <div>
         <h1>Transformando comunidades com tecnologia e voluntariado</h1>
@@ -66,10 +66,10 @@
     </section>
 
     <section class="grid-3">
-      <article class="card" aria-labelledby="media-title">
-        <h3 id="media-title">Vídeo institucional</h3>
+      <article class="card">
+        <h3>Vídeo institucional</h3>
         <div class="media">
-          <video controls width="100%" poster="assets/Pitch_projeto.mp4" preload="metadata">
+          <video controls class="video-full" poster="assets/Pitch_projeto.mp4" preload="metadata">
             <source src="assets/Pitch_projeto.mp4" type="video/mp4">
             Seu navegador não suporta vídeo.
           </video>
@@ -77,40 +77,34 @@
         </div>
       </article>
 
-      <article class="card" aria-labelledby="gallery-title">
-        <h3 id="gallery-title">Sobre nós</h3>
-
+      <article class="card">
+        <h3>Sobre nós</h3>
         <div class="carousel">
           <button class="prev" aria-label="Imagem anterior">❮</button>
-
           <div class="gallery" aria-live="polite">
             <picture>
               <source srcset="imgs/Abertura.webp" type="image/webp">
               <img src="imgs/Abertura.png" alt="Ação 1" loading="lazy">
             </picture>
-
             <picture>
               <source srcset="imgs/Problema.webp" type="image/webp">
               <img src="imgs/Problema.png" alt="Ação 2" loading="lazy">
             </picture>
-
             <picture>
               <source srcset="imgs/Solução.webp" type="image/webp">
               <img src="imgs/Solução.png" alt="Ação 3" loading="lazy">
             </picture>
-
             <picture>
               <source srcset="imgs/Público-alvo.webp" type="image/webp">
               <img src="imgs/Público-alvo.png" alt="Ação 4" loading="lazy">
             </picture>
-
             <picture><img src="imgs/SustentabilidadeProjeto.png" alt="Ação 5" loading="lazy"></picture>
-            <picture><img src="imgs/Benefícios_Diferencial.png" alt="imgs/Benefícios_Diferencial.png" loading="lazy"></picture>
-            <picture><img src="imgs/ImpactoSocialEsperado.png" alt="imgs/ImpactoSocialEsperado.png" loading="lazy"></picture>
-            <picture><img src="imgs/InclusãoAcessibilidade.png" alt="imgs/InclusãoAcessibilidade.png" loading="lazy"></picture>
-            <picture><img src="imgs/ParceriaApoiadores.png" alt="imgs/ParceriaApoiadores.png" loading="lazy"></picture>
-            <picture><img src="imgs/ComoAjudar.png" alt="imgs/ComoAjudar.png" loading="lazy"></picture>
-            <picture><img src="imgs/UtilidadePublica.png" alt="imgs/UtilidadePublica.png" loading="lazy"></picture>
+            <picture><img src="imgs/Benefícios_Diferencial.png" alt="Ação 6" loading="lazy"></picture>
+            <picture><img src="imgs/ImpactoSocialEsperado.png" alt="Ação 7" loading="lazy"></picture>
+            <picture><img src="imgs/InclusãoAcessibilidade.png" alt="Ação 8" loading="lazy"></picture>
+            <picture><img src="imgs/ParceriaApoiadores.png" alt="Ação 9" loading="lazy"></picture>
+            <picture><img src="imgs/ComoAjudar.png" alt="Ação 10" loading="lazy"></picture>
+            <picture><img src="imgs/UtilidadePublica.png" alt="Ação 11" loading="lazy"></picture>
             <picture><img src="imgs/InclusaoDigitalDefinicao.png" alt="Ação 12" loading="lazy"></picture>
             <picture><img src="imgs/InclusaoDigitalImpacto.png" alt="Ação 13" loading="lazy"></picture>
             <picture><img src="imgs/InclusaoDigitalImportancia.png" alt="Ação 14" loading="lazy"></picture>
@@ -121,7 +115,6 @@
             <picture><img src="imgs/FuturoTecnologia.png" alt="Ação 19" loading="lazy"></picture>
             <picture><img src="imgs/Encerramento_Contato.png" alt="Ação 20" loading="lazy"></picture>
           </div>
-
           <button class="next" aria-label="Próxima imagem">❯</button>
         </div>
       </article>
@@ -135,7 +128,6 @@
         </audio>
       </article>
     </section>
-
   </main>
 
   <footer class="site-footer container">
