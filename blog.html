@@ -6,6 +6,7 @@
   <title>Blog — AI4Her</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" href="imgs/IA4Her-removebg-preview.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
 <body>
   <header class="site-header container">
@@ -75,20 +76,25 @@
     </article>
   </main>
 
-  <footer class="site-footer container">
-    © 2025 AI4Her — Todos os direitos reservados
+   <footer class="site-footer container">
+    <div class="footer-content">
+      <p>© 2025 AI4Her — Todos os direitos reservados</p>
+
+      <div class="social-icons">
+        <a href="https://www.instagram.com" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="https://www.youtube.com" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+        <a href="mailto:contato@ai4her.org.br" title="Enviar e-mail" aria-label="E-mail">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
   </footer>
-
-  <script>
-    // Script para abrir/fechar menu hambúrguer
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.nav');
-
-    toggle.addEventListener('click', () => {
-      nav.classList.toggle('active');
-      const expanded = toggle.getAttribute('aria-expanded') === 'true' || false;
-      toggle.setAttribute('aria-expanded', !expanded);
-    });
-  </script>
 </body>
 </html>

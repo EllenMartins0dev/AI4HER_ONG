@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" href="imgs/IA4Her-removebg-preview.png">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
 <body>
   <header class="site-header container">
@@ -30,7 +31,7 @@
       <span></span>
     </div>
 
-     <nav class="nav" aria-label="menu principal">
+       <nav class="nav" aria-label="menu principal">
     <a href="projetos.html">Projetos</a>
     <a href="cadastros.html#voluntariado">Voluntariado</a>
     <a href="cadastros.html#doacoes">Doações</a>
@@ -73,19 +74,26 @@
     </article>
   </main>
 
-  <footer class="site-footer container">© 2025 AI4Her — Todos os direitos reservados</footer>
+    <footer class="site-footer container">
+    <div class="footer-content">
+      <p>© 2025 AI4Her — Todos os direitos reservados</p>
 
-  <script>
-    // Script para abrir/fechar menu hambúrguer
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.nav');
-
-    toggle.addEventListener('click', () => {
-      nav.classList.toggle('active');
-      const expanded = toggle.getAttribute('aria-expanded') === 'true' || false;
-      toggle.setAttribute('aria-expanded', !expanded);
-    });
-  </script>
+      <div class="social-icons">
+        <a href="https://www.instagram.com" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+        <a href="https://www.youtube.com" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+        <a href="mailto:contato@ai4her.org.br" title="Enviar e-mail" aria-label="E-mail">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
 
   <script src="main.js"></script>
 </body>
