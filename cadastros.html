@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cadastros — AI4Her</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="imgs/IA4Her-removebg-preview.png">
+</head>
+<body>
+  <header class="site-header container">
+    <div class="brand">
+      <div class="logo">
+        <a href="index.html"><img src="imgs/IA4Her-removebg-preview.png" alt="Logo"></a>
+      </div>
+      <div>
+        <div class="site-title">Cadastros</div>
+        <div style="font-size:.9rem;color:var(--muted)">Doe, participe ou entre em contato</div>
+      </div>
+    </div>
+
+    <div class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </div>
+
+    <nav class="nav" role="navigation" aria-label="menu principal">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="transparencia.html">Transparência</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <main class="container cadastros-page">
+
+    <!-- VOLUNTARIADO -->
+    <article id="voluntariado" class="card">
+      <h1>Voluntariado</h1>
+      <p>Preencha o formulário abaixo para se tornar voluntário(a). Todos os campos com <strong>*</strong> são obrigatórios.</p>
+
+      <form id="form_vol" novalidate>
+        <label for="vol_name">Nome completo *</label>
+        <input id="vol_name" name="nome" required class="input">
+
+        <label for="vol_email">E-mail *</label>
+        <input id="vol_email" name="email" type="email" required class="input">
+
+        <label for="vol_cpf">CPF *</label>
+        <input id="vol_cpf" name="cpf" required class="input" placeholder="000.000.000-00">
+
+        <label for="vol_phone">Telefone *</label>
+        <input id="vol_phone" name="telefone" required class="input" placeholder="(00) 90000-0000">
+
+        <label for="vol_cidade">Cidade *</label>
+        <input id="vol_cidade" name="cidade" required class="input">
+
+        <label for="vol_estado">Estado *</label>
+        <select id="vol_estado" name="estado" required class="input">
+          <option value="">Selecione</option>
+          <option value="SP">SP</option>
+          <option value="RJ">RJ</option>
+          <option value="MG">MG</option>
+          <option value="BA">BA</option>
+          <option value="PE">PE</option>
+          <option value="RS">RS</option>
+          <option value="DF">DF</option>
+          <option value="Outros">Outros</option>
+        </select>
+
+        <label for="vol_motivation">Motivação *</label>
+        <textarea id="vol_motivation" name="motivacao" required class="input"></textarea>
+
+        <button type="submit" class="btn">Enviar inscrição</button>
+      </form>
+      <div id="msg_vol" class="msg"></div>
+    </article>
+
+    <!-- DOAÇÕES -->
+<article id="doacoes" class="card">
+  <h1>Doações</h1>
+  <p>Você pode doar financeiramente, via PIX, transferência ou doar materiais. Toda ajuda é bem-vinda!</p>
+
+  <form id="donForm" novalidate>
+    <label for="don_name">Nome *</label>
+    <input id="don_name" type="text" required class="input">
+
+    <label for="don_email">E-mail *</label>
+    <input id="don_email" type="email" required class="input">
+
+    <label for="don_tipo">Tipo de doação</label>
+    <select id="don_tipo" class="input">
+      <option value="">Selecione</option>
+      <option value="financeiro">Financeiro</option>
+      <option value="material">Material</option>
+    </select>
+
+    <!-- Método de pagamento -->
+    <div id="metodo_pagamento" style="display:none;">
+      <label for="don_pagamento">Método de pagamento</label>
+      <select id="don_pagamento" class="input">
+        <option value="">Selecione</option>
+        <option value="pix">PIX</option>
+        <option value="debito">Cartão de Débito</option>
+        <option value="credito">Cartão de Crédito</option>
+      </select>
+    </div>
+
+    <!-- PIX -->
+    <div id="pix_area" style="display:none; margin-top:10px;">
+  <p>Escaneie o QR Code abaixo ou use a chave PIX:</p>
+  <div id="pix_qrcode" style="width:180px; margin:10px auto;"></div>
+  <p style="text-align:center; font-weight:600;">pix@ai4her.org</p>
+</div>
+
+
+    <!-- Cartões -->
+    <div id="card_area" style="display:none; margin-top:10px;">
+      <label for="card_name">Nome do Titular *</label>
+      <input id="card_name" type="text" class="input" placeholder="Como está no cartão">
+
+      <label for="card_number">Número do Cartão *</label>
+      <input id="card_number" type="text" class="input" maxlength="19" placeholder="XXXX XXXX XXXX XXXX">
+
+      <label for="card_expiry">Validade *</label>
+      <input id="card_expiry" type="month" class="input">
+
+      <label for="card_cvv">CVV *</label>
+      <input id="card_cvv" type="text" class="input" maxlength="3" placeholder="***">
+    </div>
+
+    <label for="don_valor">Valor estimado (R$)</label>
+    <input id="don_valor" type="number" min="1" step="0.01" class="input">
+
+    <button type="submit" class="btn">Confirmar doação</button>
+  </form>
+  <div id="msg_don" class="msg"></div>
+</article>
+
+
+
+    <!-- CONTATO -->
+    <article id="contato" class="card">
+      <h1>Fale conosco</h1>
+      <p>Use o formulário abaixo para falar com nossa equipe.</p>
+
+      <form id="contact_form" novalidate>
+        <label for="c_name">Nome *</label>
+        <input id="c_name" name="nome" required class="input">
+
+        <label for="c_email">E-mail *</label>
+        <input id="c_email" name="email" type="email" required class="input">
+
+        <label for="c_subject">Assunto *</label>
+        <input id="c_subject" name="assunto" required class="input">
+
+        <label for="c_message">Mensagem *</label>
+        <textarea id="c_message" name="mensagem" required class="input"></textarea>
+
+        <button type="submit" class="btn">Enviar mensagem</button>
+      </form>
+      <div id="msg_contato" class="msg"></div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer container">
+    © 2025 AI4Her — Todos os direitos reservados
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</body>
+</html>

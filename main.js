@@ -21,55 +21,141 @@ function maskCEP(v){
   return v;
 }
 
+// ---- Função global de mensagem ----
+function showMessage(el, text, type='sucesso', duration=4000){
+  el.textContent = text;
+  el.className = `msg ${type}`;
+  el.style.display = 'block';
+  setTimeout(()=> el.style.display='none', duration);
+}
+
 // ---- DOMContentLoaded ----
 document.addEventListener('DOMContentLoaded', function(){
 
-  // Aplicar máscaras
-  const masks = [
-    {id:'vol_cpf',fn:maskCPF},
-    {id:'vol_phone',fn:maskPhone},
-    {id:'vol_cep',fn:maskCEP}
-  ];
-  masks.forEach(m=>{
-    const el=document.getElementById(m.id);
-    if(el) el.addEventListener('input', e=> e.target.value = m.fn(e.target.value));
+  // ---- Máscaras nos inputs ----
+  document.querySelectorAll('input[data-mask]').forEach(input=>{
+    input.addEventListener('input', e=>{
+      const type = input.dataset.mask;
+      if(type==='cpf') input.value = maskCPF(input.value);
+      if(type==='phone') input.value = maskPhone(input.value);
+      if(type==='cep') input.value = maskCEP(input.value);
+    });
   });
 
-  // Função de mensagem
-  function showMessage(el,text,type='sucesso',duration=5000){
-    el.textContent=text;
-    el.className=`msg ${type}`;
-    el.style.display='block';
-    setTimeout(()=>el.style.display='none',duration);
+  // ---- Função para lidar com formulários ----
+  function handleForm(formId, msgId, successText){
+    const form = document.getElementById(formId);
+    const msgEl = document.getElementById(msgId);
+    if(!form || !msgEl) return;
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+
+      showMessage(msgEl, successText, 'sucesso');
+      form.reset();
+
+      // Esconder campos extras ao resetar
+      const metodo = document.getElementById('metodo_pagamento');
+      const pixArea = document.getElementById('pix_area');
+      const cardArea = document.getElementById('card_area');
+      if(metodo) metodo.style.display = 'none';
+      if(pixArea) pixArea.style.display = 'none';
+      if(cardArea) cardArea.style.display = 'none';
+    });
   }
 
-  // Handle formulários
-  function handleFormSubmit(formId,msgId,successText){
-    const form=document.getElementById(formId);
-    if(form){
-      const msgEl=document.getElementById(msgId);
-      form.addEventListener('submit', e=>{
-        e.preventDefault();
-        if(!form.checkValidity()){ form.reportValidity(); return; }
-        showMessage(msgEl,successText);
-        form.reset();
-      });
+  handleForm('form_vol', 'msg_vol', '✅ Obrigado! Sua inscrição como voluntário(a) foi enviada.');
+  handleForm('donForm', 'msg_don', '✅ Obrigado! Sua doação foi enviada com sucesso.');
+  handleForm('contact_form', 'msg_contato', '✅ Obrigado! Sua mensagem foi enviada com sucesso.');
+
+  // ---- Mostrar método e opções de pagamento ----
+const tipo = document.getElementById('don_tipo');
+const metodo = document.getElementById('metodo_pagamento');
+const pagamento = document.getElementById('don_pagamento');
+const pixArea = document.getElementById('pix_area');
+const cardArea = document.getElementById('card_area');
+
+const cardFields = {
+  name: document.getElementById('card_name'),
+  number: document.getElementById('card_number'),
+  expiry: document.getElementById('card_expiry'),
+  cvv: document.getElementById('card_cvv')
+};
+
+// Funções para adicionar/remover required dos campos do cartão
+function addRequired() {
+  Object.values(cardFields).forEach(f => f.setAttribute('required', 'required'));
+}
+
+function removeRequired() {
+  Object.values(cardFields).forEach(f => f.removeAttribute('required'));
+}
+
+// Mostrar método de pagamento quando o tipo for financeiro
+if(tipo){
+  tipo.addEventListener('change', () => {
+    if(tipo.value === 'financeiro'){
+      metodo.style.display = 'flex';
+    } else {
+      metodo.style.display = 'none';
+      pixArea.style.display = 'none';
+      cardArea.style.display = 'none';
+      pagamento.value = '';
+      removeRequired();
     }
-  }
+  });
+}
 
-  handleFormSubmit('form_vol','msg_sucesso','✅ Obrigado! Sua inscrição como voluntário(a) foi enviada.');
-  handleFormSubmit('donForm','mensagem','✅ Obrigado! Sua doação foi enviada com sucesso.');
-  handleFormSubmit('contact_form','contact_msg','✅ Obrigado! Sua mensagem foi enviada com sucesso.');
+if(pagamento){
+  pagamento.addEventListener('change', () => {
+    if(pagamento.value === 'pix'){
+      pixArea.style.display = 'block';
+      cardArea.style.display = 'none';
+      removeRequired();
+      Object.values(cardFields).forEach(f => f.value = '');
+      
+      // Gerar QR Code dinamicamente
+      const pixDiv = document.getElementById('pix_qrcode');
+      pixDiv.innerHTML = ''; // limpa caso já tenha QR
+      new QRCode(pixDiv, {
+        text: "pix@ai4her.org", 
+        width: 180,
+        height: 180,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
 
-  // Newsletter
-  const news=document.getElementById('newsletter_form');
+    } else if(pagamento.value === 'debito' || pagamento.value === 'credito'){
+      cardArea.style.display = 'grid';
+      pixArea.style.display = 'none';
+      addRequired();
+    } else {
+      pixArea.style.display = 'none';
+      cardArea.style.display = 'none';
+      removeRequired();
+      Object.values(cardFields).forEach(f => f.value = '');
+    }
+  });
+}
+
+
+
+  // ---- Newsletter ----
+  const news = document.getElementById('newsletter_form');
   if(news){
-    const msgEl=document.createElement('div');
-    msgEl.className='msg sucesso';
-    msgEl.style.display='none';
-    msgEl.style.marginTop='10px';
+    const msgEl = document.createElement('div');
+    msgEl.className = 'msg sucesso';
+    msgEl.style.display = 'none';
+    msgEl.style.marginTop = '10px';
     news.appendChild(msgEl);
-    news.addEventListener('submit',e=>{
+
+    news.addEventListener('submit', e=>{
       e.preventDefault();
       if(!news.checkValidity()){ news.reportValidity(); return; }
       showMessage(msgEl,"✅ Pedido de assinatura aceito! A resposta será enviada por e-mail.");
@@ -77,7 +163,35 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   }
 
-  // --- Gráficos ---
+  // ---- Menu hambúrguer ----
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav');
+  toggle?.addEventListener('click', () => {
+    nav?.classList.toggle('active');
+    const expanded = toggle.getAttribute('aria-expanded') === 'true' || false;
+    toggle.setAttribute('aria-expanded', !expanded);
+  });
+
+  // ---- Carrossel ----
+  const carousel = document.querySelector('.carousel');
+  if(carousel){
+    const gallery = carousel.querySelector('.gallery');
+    const slides = gallery.querySelectorAll('picture');
+    const prev = carousel.querySelector('.prev');
+    const next = carousel.querySelector('.next');
+    let index=0;
+
+    function showSlide(i){
+      index = (i + slides.length) % slides.length;
+      gallery.style.transform = `translateX(${-index*100}%)`;
+    }
+
+    prev?.addEventListener('click',()=>showSlide(index-1));
+    next?.addEventListener('click',()=>showSlide(index+1));
+    setInterval(()=>showSlide(index+1),5000);
+  }
+
+  // ---- Gráficos ----
   const pizza = document.getElementById('chart_pizza');
   const line = document.getElementById('chart_line');
   const bars = document.getElementById('chart_bars');
@@ -86,7 +200,7 @@ document.addEventListener('DOMContentLoaded', function(){
     if(!canvas) return;
     const parent = canvas.parentElement;
     canvas.width = parent.clientWidth;
-    canvas.height = 320; // altura fixa, você pode ajustar
+    canvas.height = 320;
     drawFn(canvas, ...args);
   }
 
@@ -97,23 +211,10 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   window.addEventListener('resize', resizeAllCharts);
-  resizeAllCharts(); // inicial
+  setTimeout(resizeAllCharts, 100);
+  resizeAllCharts();
 
-  // --- Carrossel ---
-  const carousel=document.querySelector('.carousel');
-  if(carousel){
-    const gallery=carousel.querySelector('.gallery');
-    const slides=gallery.querySelectorAll('picture');
-    const prev=carousel.querySelector('.prev');
-    const next=carousel.querySelector('.next');
-    let index=0;
-    function showSlide(i){ index=(i+slides.length)%slides.length; gallery.style.transform=`translateX(${-index*100}%)`; }
-    prev?.addEventListener('click',()=>showSlide(index-1));
-    next?.addEventListener('click',()=>showSlide(index+1));
-    setInterval(()=>showSlide(index+1),5000);
-  }
-
-  // --- PDF usando jsPDF ---
+  // ---- PDF ----
   function generatePDF(){
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF('p','mm','a4');
@@ -123,7 +224,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
     let yOffset = 30;
     const maxPdfWidth = 140; 
-    const maxPdfHeight = 100; 
+    const maxPdfHeight = 100;
 
     function addCanvasToPDF(canvas, title){
       if(!canvas) return;
@@ -151,9 +252,8 @@ document.addEventListener('DOMContentLoaded', function(){
     const texto = `
 O projeto AI4Her impactou diversas regiões em 2024, promovendo inclusão digital e participação feminina em STEM.
 - No gráfico de pizza, 75% das participantes estiveram no CodeGirls e 25% em Inclusão Digital.
-- O gráfico de linhas mostra o crescimento do engajamento ao longo do ano, com picos nos meses intermediários.
+- O gráfico de linhas mostra o crescimento do engajamento ao longo do ano.
 - O gráfico de barras evidencia a distribuição regional, com maior presença no Sudeste e Nordeste.
-Este relatório sintetiza a expansão e o impacto do projeto, reforçando a relevância das iniciativas para a formação de novas líderes em tecnologia.
     `;
     const splitText = doc.splitTextToSize(texto, maxPdfWidth);
     if(yOffset + splitText.length*6 > pageHeight){ doc.addPage(); yOffset = 20; }
@@ -164,9 +264,8 @@ Este relatório sintetiza a expansão e o impacto do projeto, reforçando a rele
     doc.save("relatorio_transparencia_2024.pdf");
   }
 
-  // --- Links PDF ---
   document.querySelectorAll('ul li a').forEach(a=>{
-    a.addEventListener('click',e=>{
+    a.addEventListener('click', e=>{
       e.preventDefault();
       generatePDF();
     });
@@ -174,7 +273,7 @@ Este relatório sintetiza a expansão e o impacto do projeto, reforçando a rele
 
 });
 
-// ---- Funções de desenho ----
+// ---- Funções de desenho de gráficos ----
 function drawPie(canvas, values, colors, labels){
   const ctx = canvas.getContext('2d');
   const total = values.reduce((a,b)=>a+b,0);
