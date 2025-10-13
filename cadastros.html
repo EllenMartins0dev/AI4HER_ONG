@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,6 +9,7 @@
   <link rel="icon" type="image/png" href="imgs/IA4Her-removebg-preview.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
+
 <body>
   <header class="site-header container">
     <div class="brand">
@@ -20,18 +22,18 @@
       </div>
     </div>
 
-       <div class="menu-toggle" role="button" aria-label="Abrir menu" aria-expanded="false">
+    <div class="menu-toggle" role="button" aria-label="Abrir menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </div>
 
-     <nav class="nav" aria-label="menu principal">
-    <a href="projetos.html">Projetos</a>
-    <a href="cadastros.html#voluntariado">Voluntariado</a>
-    <a href="cadastros.html#doacoes">Doações</a>
-    <a href="transparencia.html">Transparência</a>
-    <a href="cadastros.html#contato">Contato</a>
-    <a href="blog.html">Blog</a>
-  </nav>
+    <nav class="nav" aria-label="menu principal">
+      <a href="projetos.html">Projetos</a>
+      <a href="cadastros.html#voluntariado">Voluntariado</a>
+      <a href="cadastros.html#doacoes">Doações</a>
+      <a href="transparencia.html">Transparência</a>
+      <a href="cadastros.html#contato">Contato</a>
+      <a href="blog.html">Blog</a>
+    </nav>
   </header>
 
   <main class="container cadastros-page">
@@ -39,7 +41,8 @@
     <!-- VOLUNTARIADO -->
     <article id="voluntariado" class="card">
       <h1>Voluntariado</h1>
-      <p>Preencha o formulário abaixo para se tornar voluntário(a). Todos os campos com <strong>*</strong> são obrigatórios.</p>
+      <p>Preencha o formulário abaixo para se tornar voluntário(a). Todos os campos com <strong>*</strong> são
+        obrigatórios.</p>
 
       <form id="form_vol" novalidate>
         <label for="vol_name">Nome completo *</label>
@@ -79,65 +82,65 @@
     </article>
 
     <!-- DOAÇÕES -->
-<article id="doacoes" class="card">
-  <h1>Doações</h1>
-  <p>Você pode doar financeiramente, via PIX, transferência ou doar materiais. Toda ajuda é bem-vinda!</p>
+    <article id="doacoes" class="card">
+      <h1>Doações</h1>
+      <p>Você pode doar financeiramente, via PIX, transferência ou doar materiais. Toda ajuda é bem-vinda!</p>
 
-  <form id="donForm" novalidate>
-    <label for="don_name">Nome *</label>
-    <input id="don_name" type="text" required class="input">
+      <form id="donForm" novalidate>
+        <label for="don_name">Nome *</label>
+        <input id="don_name" type="text" required class="input">
 
-    <label for="don_email">E-mail *</label>
-    <input id="don_email" type="email" required class="input">
+        <label for="don_email">E-mail *</label>
+        <input id="don_email" type="email" required class="input">
 
-    <label for="don_tipo">Tipo de doação</label>
-    <select id="don_tipo" class="input">
-      <option value="">Selecione</option>
-      <option value="financeiro">Financeiro</option>
-      <option value="material">Material</option>
-    </select>
+        <label for="don_tipo">Tipo de doação</label>
+        <select id="don_tipo" class="input">
+          <option value="">Selecione</option>
+          <option value="financeiro">Financeiro</option>
+          <option value="material">Material</option>
+        </select>
 
-    <!-- Método de pagamento -->
-    <div id="metodo_pagamento" style="display:none;">
-      <label for="don_pagamento">Método de pagamento</label>
-      <select id="don_pagamento" class="input">
-        <option value="">Selecione</option>
-        <option value="pix">PIX</option>
-        <option value="debito">Cartão de Débito</option>
-        <option value="credito">Cartão de Crédito</option>
-      </select>
-    </div>
+        <!-- Método de pagamento -->
+        <div id="metodo_pagamento" style="display:none;">
+          <label for="don_pagamento">Método de pagamento</label>
+          <select id="don_pagamento" class="input">
+            <option value="">Selecione</option>
+            <option value="pix">PIX</option>
+            <option value="debito">Cartão de Débito</option>
+            <option value="credito">Cartão de Crédito</option>
+          </select>
+        </div>
 
-    <!-- PIX -->
-    <div id="pix_area" style="display:none; margin-top:10px;">
-  <p>Escaneie o QR Code abaixo ou use a chave PIX:</p>
-  <div id="pix_qrcode" style="width:180px; margin:10px auto;"></div>
-  <p style="text-align:center; font-weight:600;">pix@ai4her.org</p>
-</div>
+        <!-- PIX -->
+        <div id="pix_area" style="display:none; margin-top:10px;">
+          <p>Escaneie o QR Code abaixo ou use a chave PIX:</p>
+          <div id="pix_qrcode" style="width:180px; margin:10px auto;"></div>
+          <p style="text-align:center; font-weight:600;">pix@ai4her.org</p>
+        </div>
 
 
-    <!-- Cartões -->
-    <div id="card_area" style="display:none; margin-top:10px;">
-      <label for="card_name">Nome do Titular *</label>
-      <input id="card_name" type="text" class="input" placeholder="Como está no cartão">
+        <!-- Cartões -->
+        <div id="card_area" style="display:none; margin-top:10px;">
+          <label for="card_name">Nome do Titular *</label>
+          <input id="card_name" type="text" class="input" placeholder="Como está no cartão">
 
-      <label for="card_number">Número do Cartão *</label>
-      <input id="card_number" type="text" class="input" maxlength="19" placeholder="XXXX XXXX XXXX XXXX">
+          <label for="card_number">Número do Cartão *</label>
+          <input id="card_number" type="text" class="input" maxlength="19" placeholder="XXXX XXXX XXXX XXXX">
 
-      <label for="card_expiry">Validade *</label>
-      <input id="card_expiry" type="month" class="input">
+          <label for="card_expiry">Validade *</label>
+          <input id="card_expiry" type="month" class="input">
 
-      <label for="card_cvv">CVV *</label>
-      <input id="card_cvv" type="text" class="input" maxlength="3" placeholder="***">
-    </div>
+          <label for="card_cvv">CVV *</label>
+          <input id="card_cvv" type="text" class="input" maxlength="3" placeholder="***">
+        </div>
 
-    <label for="don_valor">Valor estimado (R$)</label>
-    <input id="don_valor" type="number" min="1" step="0.01" class="input">
+        <label for="don_valor">Valor estimado (R$)</label>
+        <input id="don_valor" type="number" min="1" step="0.01" class="input">
 
-    <button type="submit" class="btn">Confirmar doação</button>
-  </form>
-  <div id="msg_don" class="msg"></div>
-</article>
+        <button type="submit" class="btn">Confirmar doação</button>
+      </form>
+      <div id="msg_don" class="msg"></div>
+    </article>
 
 
 
@@ -166,7 +169,7 @@
 
   </main>
 
-   <footer class="site-footer container">
+  <footer class="site-footer container">
     <div class="footer-content">
       <p>© 2025 AI4Her — Todos os direitos reservados</p>
 
@@ -190,4 +193,5 @@
   <script src="main.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </body>
+
 </html>
