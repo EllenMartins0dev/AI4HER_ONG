@@ -31,11 +31,12 @@ Nosso objetivo é formar a próxima geração de líderes inovadoras, criando op
 ## Funcionalidades
 
 - **Blog**: Notícias e artigos sobre tecnologia e inclusão digital.  
-- **Projetos**: Informações sobre iniciativas em andamento (CodeGirls, Inclusão Digital).  
-- **Voluntariado**: Formulário de inscrição para voluntários.  
-- **Doações**: Cadastro de doações financeiras, materiais e tempo/voluntariado.  
+- **Projetos**: Informações sobre iniciativas em andamento (CodeGirls, Inclusão Digital).
+- **Cadastros** -
+  - **Voluntariado**: Formulário de inscrição para voluntários.  
+  - **Doações**: Cadastro de doações financeiras, materiais e tempo/voluntariado.  
+  - **Contato**: Formulário para mensagens institucionais.
 - **Transparência**: Relatórios e gráficos de impacto da ONG.  
-- **Contato**: Formulário para mensagens institucionais.  
 - **Menu responsivo**: Navegação otimizada para desktop e mobile, com menu hambúrguer.  
 
 ---
@@ -59,19 +60,21 @@ O projeto utiliza:
 AI4Her/
 │
 ├── index.html
-├── sobre.html
 ├── projetos.html
-├── voluntariado.html
-├── doacoes.html
+├── cadastros.html
 ├── transparencia.html
-├── contato.html
 ├── blog.html
 │
 ├── styles.css
 ├── main.js
 │
 ├── imgs/
-│ └── IA4Her-removebg-preview.png
+│ └── IA4Her- logo
+│ └── Imagens do site, em geral.
+│
+├── assets/
+│ └── Vídeo - pitch.
+│ └── Áudio - depoimento.
 │
 └── README.md
 
